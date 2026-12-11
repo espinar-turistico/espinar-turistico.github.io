@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espinar turístico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Barra de navegación -->
+  <header class="barra">
+    <a href="#inicio" class="logo">Espinar</a>
+    <nav>
+      <a href="#atractivos">Atractivos</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#datos">Datos útiles</a>
+    </nav>
+  </header>
+
+  <!-- 2. Portada: foto grande, título y botón -->
+  <section id="inicio" class="portada">
+    <h1>Descubre Espinar</h1>
+    <p>Una frase que invite a visitar Espinar.</p>
+    <a href="#atractivos" class="boton">Conoce Espinar</a>
+  </section>
+
+  <!-- 3. Atractivos: una tarjeta por atractivo -->
+  <section id="atractivos">
+    <h2>Atractivos</h2>
+    <div class="tarjetas">
+
+      <article class="tarjeta">
+        <img src="img/atractivo1.jpg" alt="Foto del atractivo 1">
+        <h3>Nombre del atractivo 1</h3>
+        <p>Una frase corta sobre el lugar.</p>
+        <button class="ver-mas">Ver más</button>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> de 40 a 60 palabras.</p>
+          <p><strong>Cómo llegar:</strong> transporte y tiempo desde Yauri.</p>
+          <p><strong>Dato curioso:</strong> algo que llame la atención.</p>
+        </div>
+      </article>
+
+      <!-- Copia la tarjeta de arriba 3 veces: atractivo2, atractivo3 y atractivo4 -->
+
+    </div>
+  </section>
+
+  <!-- 4. Mapa (en Google Maps: Compartir → Insertar un mapa → copiar HTML) -->
+  <section id="mapa">
+    <h2>Mapa</h2>
+    <iframe src="https://maps.google.com/maps?q=Espinar%2C%20Cusco&z=10&output=embed" loading="lazy" title="Mapa de Espinar"></iframe>
+  </section>
+
+  <!-- 5. Datos útiles -->
+  <section id="datos">
+    <h2>Datos útiles</h2>
+    <ul>
+      <li><strong>Altura:</strong> …</li>
+      <li><strong>Clima:</strong> …</li>
+      <li><strong>Qué llevar:</strong> …</li>
+      <li><strong>Cómo llegar:</strong> desde Cusco … · desde Arequipa …</li>
+    </ul>
+  </section>
+
+  <!-- 6. Pie de página -->
+  <footer>
+    <!-- Fotos de ejemplo: cámbialas por las tuyas y pon aquí sus créditos -->
+    <p>Fotos de ejemplo (Wikimedia Commons, CC BY-SA 4.0, recortadas): portada, Mauk'a Llaqta, de Carmen Cuyo · Tres Cañones, de Ana G. Pumacayo · K'anamarca, de YanelaSh · pinturas rupestres de Suykutambo, de Leonel Huahuacondori · templo Santa Ana de Yauri, de Max Corahua P.</p>
+    <p>Hecho por Tu nombre · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

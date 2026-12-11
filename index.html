@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espinar turístico</title>
+  <style>
+    body { margin: 40px auto; max-width: 600px; padding: 0 20px; font-family: Arial, sans-serif; line-height: 1.6; color: #2B2B2B; }
+    h1 { color: #1D4E89; }
+    a { display: block; margin: 10px 0; padding: 12px 16px; border: 1px solid #ccc; border-radius: 8px; color: #1D4E89; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Espinar turístico</h1>
+  <p>Páginas del proyecto del curso de Desarrollo de Aplicaciones Móviles, 2026.</p>
+
+  <!-- La lista se arma sola: cada carpeta del repositorio es una página.
+       Para agregar una página, basta con subir su carpeta. -->
+  <div id="lista">Cargando las páginas…</div>
+
+  <script>
+    const lista = document.getElementById("lista");
+    const nombresEspeciales = {
+      profe: "Página de ejemplo (profesor)",
+      plantilla: "Plantilla (código inicial)"
+    };
+
+    fetch("https://api.github.com/repos/espinar-turistico/espinar-turistico.github.io/contents/")
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (archivos) {
+        if (!Array.isArray(archivos)) throw new Error("sin lista");
+
+        const carpetas = archivos.filter(function (a) {
+          return a.type === "dir" && !a.name.startsWith(".");
+        });
+        // Primero las alumnas; al final, la del profesor y la plantilla
+        carpetas.sort(function (a, b) {
+          return (a.name in nombresEspeciales) - (b.name in nombresEspeciales) || a.name.localeCompare(b.name);
+        });
+
+        lista.innerHTML = "";
+        carpetas.forEach(function (carpeta) {
+          const enlace = document.createElement("a");
+          enlace.href = carpeta.name + "/";
+          enlace.textContent = nombresEspeciales[carpeta.name] ||
+            carpeta.name.charAt(0).toUpperCase() + carpeta.name.slice(1);
+          lista.appendChild(enlace);
+        });
+      })
+      .catch(function () {
+        lista.textContent = "No se pudo cargar la lista. Escribe en la barra de direcciones: espinar-turistico.github.io/tu-nombre/";
+      });
+  </script>
+</body>
+</html>

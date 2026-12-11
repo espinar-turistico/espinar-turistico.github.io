@@ -1,0 +1,158 @@
+/* 1. Paleta y letras: se cambian aquí y cambia toda la página */
+:root {
+  --principal: #1D4E89;   /* barra, títulos y pie */
+  --acento: #D9822B;      /* botones: lo que debe resaltar */
+  --fondo: #F4EDE1;       /* fondo claro */
+  --texto: #2B2B2B;       /* texto casi negro */
+  --letra-titulos: Georgia, serif;
+  --letra-texto: Arial, sans-serif;
+}
+
+/* 2. Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulos);
+}
+
+h2 {
+  color: var(--principal);
+  text-align: center;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+/* 3. Barra de navegación */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--principal);
+}
+
+.barra nav {
+  display: flex;
+  gap: 16px;
+}
+
+.barra a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* 4. Portada: foto con una capa oscura para que se lea el texto */
+.portada {
+  max-width: none;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background-color: var(--principal);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("img/portada.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.portada h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+/* 5. Botones */
+.boton,
+.ver-mas {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento);
+  color: white;
+  font-family: inherit;     /* los botones no toman la letra de la página solos */
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 6. Tarjetas: en el celular, una debajo de otra */
+.tarjetas {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.tarjeta {
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.detalle {
+  display: none;            /* escondido al inicio */
+}
+
+.detalle.abierto {
+  display: block;           /* el script.js le pone la clase "abierto" */
+}
+
+/* 7. Mapa y pie de página */
+iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 12px;
+}
+
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  background: var(--principal);
+  color: white;
+}
+
+/* 8. Pantallas de 768 px o más (tablet y PC) */
+@media (min-width: 768px) {
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portada h1 {
+    font-size: 3.5rem;
+  }
+}
