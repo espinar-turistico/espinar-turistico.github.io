@@ -1,0 +1,378 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap");
+
+/* 1. Paleta y letras: se cambian aquí y cambia toda la página */
+:root {
+  --principal: #1F4E5F;   /* barra, títulos y pie */
+  --acento: #B5522B;      /* botones: lo que debe resaltar */
+  --fondo: #F6F1E7;       /* fondo claro */
+  --texto: #262626;       /* texto casi negro */
+  --letra-titulos: "Playfair Display", Georgia, serif;
+  --letra-texto: "Lato", Arial, sans-serif;
+}
+
+/* 2. Base */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulos);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--principal);
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  scroll-margin-top: 60px;   /* para que la barra no tape el título */
+}
+
+/* 3. Barra de navegación: pegada arriba. En el celular, el menú se abre con ☰ */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--principal);
+}
+
+.barra a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-family: var(--letra-titulos);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.menu-btn {
+  border: 1px solid white;
+  border-radius: 6px;
+  padding: 2px 12px;
+  background: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.barra nav {
+  display: none;            /* escondido al inicio en el celular */
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.barra nav.visible {
+  display: flex;            /* el script.js le pone la clase "visible" */
+}
+
+.barra nav a {
+  padding: 8px 0;
+}
+
+/* 4. Portada: foto con una capa oscura. La foto va en un ::before para poder moverla */
+.portada {
+  position: relative;
+  max-width: none;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background-color: var(--principal);
+  overflow: hidden;
+  isolation: isolate;       /* la foto queda detrás del texto */
+}
+
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url("img/portada.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: translateY(var(--desplaza, 0px));   /* el script.js cambia --desplaza */
+  animation: acercar 20s ease-in-out infinite alternate;
+}
+
+.portada h1 {
+  margin: 0 0 8px;
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.portada p {
+  max-width: 520px;
+}
+
+.etiqueta {
+  margin: 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.credito-portada {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* 5. Botones */
+.boton,
+.ver-mas {
+  display: inline-block;
+  padding: 8px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--acento);
+  color: white;
+  font-family: inherit;     /* los botones no toman la letra de la página solos */
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.2s, filter 0.2s;
+}
+
+.boton {
+  padding: 10px 26px;
+}
+
+.boton:hover,
+.ver-mas:hover {
+  translate: 0 -3px;
+  filter: brightness(1.15);
+}
+
+/* 6. Tarjetas (boceto): nombre arriba a la izquierda, botón abajo a la derecha.
+      En el celular, una debajo de otra */
+.tarjetas {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.tarjeta {
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.foto {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.foto img {
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s ease;
+}
+
+.tarjeta:hover .foto img {
+  scale: 1.08;
+}
+
+/* Capa oscura para que se lea el nombre */
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35));
+}
+
+.foto h3 {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 1;
+  margin: 0;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.foto .ver-mas {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1;
+}
+
+.tarjeta .frase {
+  margin: 0;
+  padding: 14px 20px;
+}
+
+.detalle {
+  display: none;            /* escondido al inicio */
+  padding: 0 20px 8px;
+  border-top: 1px solid var(--fondo);
+}
+
+.detalle.abierto {
+  display: block;           /* el script.js le pone la clase "abierto" */
+  animation: subir 0.5s ease;
+}
+
+/* 7. Mapa, datos y pie de página */
+iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 16px;
+}
+
+#datos ul {
+  padding-left: 20px;
+}
+
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--principal);
+  color: white;
+}
+
+/* 8. Movimiento */
+@keyframes acercar {
+  from { scale: 1.05; }
+  to   { scale: 1.2; }
+}
+
+@keyframes subir {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Los textos de la portada entran uno tras otro */
+.portada > :not(.credito-portada) {
+  animation: subir 1s ease both;
+}
+.etiqueta { animation-delay: 0.2s; }
+.portada h1 { animation-delay: 0.4s; }
+.portada p { animation-delay: 0.6s; }
+.boton { animation-delay: 0.8s; }
+
+/* Barra de progreso arriba: el script.js le cambia el ancho */
+.progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 0;
+  height: 4px;
+  background: var(--acento);
+}
+
+/* La barra se achica y toma sombra al bajar */
+.barra {
+  transition: padding 0.3s, box-shadow 0.3s;
+}
+.barra.bajando {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Elementos que aparecen al llegar a ellos (el script.js pone la clase "visible") */
+.revelar {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.8s ease var(--retraso, 0s), translate 0.8s ease var(--retraso, 0s), transform 0.15s ease-out, box-shadow 0.3s;
+}
+.revelar.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Si la persona pidió menos movimiento en su equipo, se quita todo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .revelar {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 9. Pantallas de 768 px o más (tablet y PC): mosaico 2 x 2 y mapa junto a datos */
+@media (min-width: 768px) {
+  .menu-btn {
+    display: none;          /* en la PC no hace falta el botón ☰ */
+  }
+
+  .barra nav,
+  .barra nav.visible {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    gap: 24px;
+    padding-top: 0;
+  }
+
+  .portada h1 {
+    font-size: 4rem;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .foto {
+    height: 260px;
+  }
+
+  .doble {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}

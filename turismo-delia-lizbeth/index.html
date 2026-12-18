@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espinar turístico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura (se mueve con el script.js) -->
+  <div class="progreso" id="progreso"></div>
+
+  <!-- 1. Barra de navegación: logo, enlaces y botón ☰ (solo en el celular) -->
+  <header class="barra">
+    <a href="#inicio" class="logo">Espinar</a>
+    <button id="menu-btn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#atractivos">Atractivos</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#datos">Datos</a>
+    </nav>
+  </header>
+
+  <!-- 2. Portada: foto grande, título, frase y botón -->
+  <section id="inicio" class="portada">
+    <p class="credito-portada">Foto: Municipalidad Provincial de Espinar</p>
+    <p class="etiqueta">Cusco · Perú</p>
+    <h1>Descubre Espinar</h1>
+    <p>Cañones de piedra, ruinas antiguas y paisajes de altura en el sur del Cusco.</p>
+    <a href="#atractivos" class="boton">Explorar</a>
+  </section>
+
+  <!-- 3. Atractivos: 4 tarjetas (nombre arriba, botón abajo a la derecha, como en el boceto) -->
+  <section id="atractivos">
+    <h2>Cuatro lugares para visitar</h2>
+    <div class="tarjetas">
+
+      <article class="tarjeta">
+        <div class="foto">
+          <img src="img/atractivo1.jpg" alt="Río entre las paredes de piedra de los Tres Cañones de Suykutambo">
+          <h3>Tres Cañones de Suykutambo</h3>
+          <button class="ver-mas">Ver más</button>
+        </div>
+        <p class="frase">Gigantes de piedra junto al río.</p>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> En el distrito de Suykutambo se levantan enormes paredes de roca de 80 a 250 metros de altura. Allí se juntan varios ríos que forman el Apurímac. Es un lugar para caminar, mirar el paisaje y practicar deportes de aventura. Fue declarado Área de Conservación Regional en 2017.</p>
+          <p><strong>Cómo llegar:</strong> Desde Cusco son unas 5 horas por carretera hasta Yauri. De Yauri a Suykutambo hay una trocha de unos 45 minutos.</p>
+          <p><strong>Dato curioso:</strong> Cuida un área de 39 485 hectáreas.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="foto">
+          <img src="img/atractivo2.jpg" alt="Recintos circulares de piedra de T'aqrachullo junto a un acantilado">
+          <h3>T'aqrachullo (María Fortaleza)</h3>
+          <button class="ver-mas">Ver más</button>
+        </div>
+        <p class="frase">Una ciudadela inca junto al cañón.</p>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Es una ciudadela inca en el distrito de Suykutambo, restaurada y abierta al turismo en diciembre de 2024. Sus recintos de piedra, redondos y rectangulares, están junto a un gran acantilado. Desde su punto más alto hay una vista del cañón, del río Apurímac y de los Tres Cañones.</p>
+          <p><strong>Cómo llegar:</strong> Desde Cusco son unos 244 km, cerca de 5 horas por la carretera a Espinar. En Yauri se toma una trocha de unos 45 minutos hacia Suykutambo.</p>
+          <p><strong>Dato curioso:</strong> Un sendero antiguo la unía con los Tres Cañones.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="foto">
+          <img src="img/atractivo3.jpg" alt="Vista desde el aire de las construcciones de piedra de Mauk'a Llaqta">
+          <h3>Mauk'a Llaqta</h3>
+          <button class="ver-mas">Ver más</button>
+        </div>
+        <p class="frase">Un pueblo antiguo sobre la pampa verde.</p>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Es un sitio arqueológico preinca que conserva los muros de piedra de un pueblo antiguo, con casas circulares y rectangulares sobre una pampa verde. Visto desde arriba se aprecia cómo estaban ordenadas las construcciones. Está en la comunidad de Manturca, en el distrito de Coporaque.</p>
+          <p><strong>Cómo llegar:</strong> Está a unos 26 km de Yauri. Desde Cusco son unas 5 horas hasta Espinar y luego se sigue por trocha.</p>
+          <p><strong>Dato curioso:</strong> Su nombre en quechua significa "pueblo antiguo".</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="foto">
+          <img src="img/atractivo4.jpg" alt="Templo de Yauri con su torre de campanas al atardecer">
+          <h3>Templo de Yauri</h3>
+          <button class="ver-mas">Ver más</button>
+        </div>
+        <p class="frase">La iglesia de piedra de la capital.</p>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Es el templo de Yauri, la capital de la provincia de Espinar. Está hecho de piedra y tiene una torre de campanas separada de la nave principal, en una pequeña loma que mira a la ciudad. Es una buena primera parada para conocer Yauri.</p>
+          <p><strong>Cómo llegar:</strong> Está en la ciudad de Yauri. Desde Cusco hay buses a Espinar de unas 5 horas.</p>
+          <p><strong>Dato curioso:</strong> Su torre de campanas se levanta aparte del templo.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4 y 5. Mapa y datos útiles: en la PC van uno al lado del otro -->
+  <div class="doble">
+
+    <section id="mapa">
+      <h2>Mapa</h2>
+      <iframe src="https://maps.google.com/maps?q=Espinar%2C%20Cusco&z=10&output=embed" loading="lazy" title="Mapa de Espinar"></iframe>
+    </section>
+
+    <section id="datos">
+      <h2>Datos útiles</h2>
+      <ul>
+        <li><strong>Altura:</strong> Yauri está a más de 3 900 m s. n. m. y los Tres Cañones, entre 3 500 y 5 000 m.</li>
+        <li><strong>Clima:</strong> frío y seco; de noche baja mucho la temperatura.</li>
+        <li><strong>Qué llevar:</strong> abrigo, sombrero, protector solar, agua y zapatos para caminar.</li>
+        <li><strong>Cómo llegar:</strong> desde Cusco, unas 5 horas por carretera hasta Yauri · desde Arequipa, confirma los buses en el terminal.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- 6. Pie de página -->
+  <footer>
+    <p>Estudiante: Delia Lizbeth Nuñoncca Chino</p>
+    <p>Curso: Desarrollo de Aplicaciones Móviles</p>
+    <p>IESTP Virgen de Copacabana · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

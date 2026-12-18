@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap");
+
+/* 1. Paleta y letras */
+:root {
+  --principal: #4D0505;
+  --acento: #FFC300;
+  --fondo: #F7E8C6;
+  --texto: #2B2B2B;
+  --letra-titulos: "Montserrat", sans-serif;
+  --letra-texto: "Open Sans", sans-serif;
+}
+
+/* 2. Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulos);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--principal);
+  text-align: center;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 52px 20px;
+}
+
+.bloque {
+  max-width: none;
+  background: white;
+}
+
+/* 3. Barra de navegación */
+.barra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--principal);
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.barra nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.barra a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* 4. Portada */
+.portada {
+  max-width: none;
+  min-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background-color: var(--principal);
+  background-image: linear-gradient(rgba(77, 5, 5, 0.55), rgba(77, 5, 5, 0.55)), url("img/portada.jpg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding-top: 120px;
+}
+
+.portada h1 {
+  margin: 0;
+  font-size: 2.35rem;
+}
+
+/* 5. Botones */
+.boton,
+.ver-mas {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 6. Tarjetas */
+.tarjetas,
+.categorias,
+.rutas,
+.datos-mapa {
+  display: grid;
+  gap: 20px;
+}
+
+.tarjeta {
+  padding: 18px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.tarjetas {
+  grid-template-columns: 1fr;
+}
+
+.tarjeta img {
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.categoria {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--principal);
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.detalle {
+  display: none;
+}
+
+.detalle.abierto {
+  display: block;
+}
+
+.categorias article,
+.rutas article {
+  padding: 18px;
+  border-left: 5px solid var(--acento);
+  border-radius: 8px;
+  background: var(--fondo);
+}
+
+/* 7. Galería, mapa y pie */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.galeria img {
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.galeria img:first-child {
+  grid-column: 1 / -1;
+  height: 280px;
+}
+
+.datos-mapa ul {
+  padding: 20px 20px 20px 36px;
+  border-radius: 12px;
+  background: white;
+}
+
+.rutas-galeria {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rutas-galeria section {
+  width: 100%;
+}
+
+iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 12px;
+}
+
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  background: var(--principal);
+  color: white;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* 8. PC */
+@media (min-width: 768px) {
+  .barra {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .portada h1 {
+    font-size: 3.5rem;
+  }
+
+  .categorias,
+  .rutas,
+  .datos-mapa {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .datos-mapa iframe {
+    grid-column: span 2;
+  }
+
+  .rutas-galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rutas-galeria section {
+    max-width: none;
+  }
+
+  .rutas {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .galeria img,
+  .galeria img:first-child {
+    height: 220px;
+  }
+
+  .galeria img:first-child {
+    grid-column: span 2;
+  }
+
+}
