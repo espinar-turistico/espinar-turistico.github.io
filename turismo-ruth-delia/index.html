@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espinar Mágico | Centros arqueológicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Barra de navegación -->
+  <header class="barra">
+    <a href="#inicio" class="logo" aria-label="Espinar Mágico">
+      <img src="img/logo-magico.png" alt="Espinar Mágico">
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#atractivos">Atractivos</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#datos">Datos útiles</a>
+    </nav>
+  </header>
+
+  <!-- 2. Portada: foto grande, título y botón -->
+  <section id="inicio" class="portada">
+    <div class="portada-contenido">
+      <h1>ESPINAR MÁGICO</h1>
+      <p>Descubre los centros arqueológicos de Espinar</p>
+      <a href="#atractivos" class="boton">Explorar la ruta aquí</a>
+    </div>
+  </section>
+
+  <!-- Buscador rápido -->
+  <section class="buscador-seccion" aria-label="Buscador rápido">
+    <div class="buscador">
+      <label for="buscar">Buscar un sitio arqueológico</label>
+      <input id="buscar" type="search" placeholder="Ejemplo: Kanamarka">
+    </div>
+  </section>
+
+  <!-- 3. Atractivos: una tarjeta por atractivo -->
+  <section id="atractivos">
+    <h2>NUESTROS ATRACTIVOS</h2>
+    <div class="tarjetas">
+
+      <article class="tarjeta">
+        <img src="img/atractivo1.jpg" alt="Foto del atractivo 1">
+        <h3>Tres Cañones de Suykutambo</h3>
+        <p>Formaciones naturales y paisajes imponentes en Suykutambo.</p>
+        <button class="ver-mas" type="button">Ver más</button>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Los Tres Cañones de Suykutambo ofrecen impresionantes formaciones naturales talladas por el río. Su gran altura, vegetación andina y panoramas forman un atractivo natural ideal para disfrutar paisajes, fotografía y actividades recreativas.</p>
+          <p><strong>Cómo llegar:</strong> Desde Yauri se puede viajar por carretera hacia el distrito de Suykutambo y continuar hasta el área de acceso.</p>
+          <p><strong>Dato curioso:</strong> El conjunto destaca por la magnitud de sus paredes naturales y sus miradores.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <img src="img/atractivo2.jpg" alt="Vista de Maukallaqta">
+        <h3>Taqrachullo (María Fortaleza)</h3>
+        <p>Un importante legado arqueológico de la provincia de Espinar.</p>
+        <button class="ver-mas" type="button">Ver más</button>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Maukallaqta es un centro arqueológico asociado al pasado preincaico e incaico de Espinar. Sus estructuras muestran una organización cultural ligada al territorio andino y permiten conocer la historia y el patrimonio de la provincia.</p>
+          <p><strong>Cómo llegar:</strong> Desde Yauri puede tomarse transporte local hacia el área donde se encuentra el complejo arqueológico.</p>
+          <p><strong>Dato curioso:</strong> Su ubicación permite apreciar el paisaje y las antiguas construcciones del entorno.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <img src="img/atractivo3.png" alt="Vista de Kanamarka">
+        <h3>Maukallaqta</h3>
+        <p>Arquitectura preincaica e incaica sobre un enclave estratégico.</p>
+        <button class="ver-mas" type="button">Ver más</button>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Kanamarka es un complejo arqueológico que conserva muros, plataformas y estructuras construidas con técnicas tradicionales. El sitio refleja la ocupación y organización de las sociedades que habitaron el territorio de Espinar.</p>
+          <p><strong>Cómo llegar:</strong> Se puede acceder desde Yauri utilizando transporte por carretera y continuar hasta el complejo por caminos locales.</p>
+          <p><strong>Dato curioso:</strong> Su posición estratégica ofrece vistas amplias del valle y de la ruta de acceso.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <img src="img/kanamarka4.jpg" alt="Vista de Taqrachullo o María Fortaleza">
+        <h3>Kanamarka</h3>
+        <p>Una ciudadela preinca e inca que desafía los límites del patrimonio.</p>
+        <button class="ver-mas" type="button">Ver más</button>
+        <div class="detalle">
+          <p><strong>Descripción:</strong> Taqrachullo, conocida también como María Fortaleza, es una ciudadela situada en Espinar. Sus restos muestran sectores de ocupación, fortificación y uso ceremonial asociados a importantes culturas del sur andino.</p>
+          <p><strong>Cómo llegar:</strong> Desde Yauri se utiliza la vía hacia Suykutambo y posteriormente se continúa por caminos locales habilitados.</p>
+          <p><strong>Dato curioso:</strong> Su nombre y gran dimensión hacen de este sitio una referencia arqueológica de la provincia.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4. Mapa (en Google Maps: Compartir → Insertar un mapa → copiar HTML) -->
+  <section id="mapa">
+    <h2>Mapa</h2>
+    <iframe src="https://maps.google.com/maps?q=Espinar%2C%20Cusco&z=10&output=embed" loading="lazy" title="Mapa de Espinar"></iframe>
+  </section>
+
+  <!-- 5. Datos útiles -->
+  <section id="datos">
+    <h2>Datos útiles</h2>
+    <div class="datos-grid">
+      <article>
+        <span>01</span>
+        <h3>Altura y clima</h3>
+        <p><strong>Altitud:</strong> Espinar se encuentra a aproximadamente 3 970 metros sobre el nivel del mar.</p>
+        <p><strong>Clima:</strong> Frío de montaña, con temporadas secas y lluvias estacionales.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>Qué llevar</h3>
+        <p>Ropa abrigadora, protector solar, sombrero o gorra, agua, calzado cómodo y una cámara.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>Cómo llegar</h3>
+        <p><strong>Desde Cusco:</strong> viaje terrestre por carretera hasta Yauri.</p>
+        <p><strong>Desde Arequipa:</strong> viaje terrestre por la ruta hacia Espinar.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Pie de página -->
+  <footer>
+    <div>
+      <h2>ESPINAR MÁGICO</h2>
+      <p>Centro arqueológico y natural de Espinar</p>
+    </div>
+    <div>
+      <p><strong>Contacto</strong></p>
+      <p>Redes: Facebook · Instagram</p>
+      <a href="mailto:turismo@espinar.gob.pe">turismo@espinar.gob.pe</a>
+    </div>
+    <p class="creditos">Ruth Delia Yancapallo Ccallo · Instituto de Educación Superior Tecnológico Privado Virgen de Copacabana - Espinar · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

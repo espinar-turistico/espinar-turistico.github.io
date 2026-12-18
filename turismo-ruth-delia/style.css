@@ -1,0 +1,261 @@
+/* 1. Paleta y letras: se cambian aquí y cambia toda la página */
+:root {
+  --principal: #1F1C1B;
+  --acento: #C8A24A;
+  --fondo: #FAF5EB;
+  --texto: #1F1C1B;
+  --letra-titulos: "Playfair Display", Georgia, serif;
+  --letra-texto: "Montserrat", Arial, sans-serif;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  font-family: var(--letra-titulos);
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+/* 3. Barra de navegación */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--fondo);
+}
+
+.barra nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.barra a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.barra .logo {
+  display: flex;
+  align-items: center;
+  width: 160px;
+  height: 70px;
+}
+
+.barra .logo img {
+  width: auto;
+  height: 70px;
+  object-fit: contain;
+}
+
+/* 4. Portada: foto con texto centrado */
+.portada {
+  max-width: none;
+  min-height: 68vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-image: linear-gradient(rgba(31, 28, 27, 0.35), rgba(31, 28, 27, 0.35)), url("img/portada.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.portada-contenido {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px;
+  background: transparent;
+  color: #D9B338;
+  text-align: center;
+  border: 0;
+}
+
+.portada h1 {
+  margin-bottom: 8px;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.portada p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.buscador-seccion {
+  max-width: 1100px;
+  padding-bottom: 0;
+}
+
+/* 5. Botones */
+.boton, .ver-mas {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 2px solid var(--acento);
+  border-radius: 6px;
+  background: var(--principal);
+  color: white;
+  font-family: var(--letra-texto);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ver-mas {
+  border: none;
+  background: var(--acento);
+  color: var(--principal);
+}
+
+/* 6. Tarjetas */
+#atractivos h2,
+#datos h2 {
+  color: var(--principal);
+  text-align: center;
+  font-size: 2rem;
+}
+
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.buscador label {
+  font-weight: 700;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  background: white;
+  font-family: var(--letra-texto);
+}
+
+.tarjetas {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.tarjeta {
+  overflow: hidden;
+  border: 1px solid var(--acento);
+  border-radius: 10px;
+  background: var(--fondo);
+  box-shadow: 0 4px 12px rgba(31, 28, 27, 0.12);
+}
+
+.tarjeta img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.tarjeta h3,
+.tarjeta p,
+.tarjeta .ver-mas,
+.detalle {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.tarjeta h3 {
+  margin-top: 16px;
+  color: var(--principal);
+}
+
+.detalle {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.detalle.abierto { display: block; }
+
+.tarjeta .ver-mas { margin-bottom: 16px; }
+
+/* 7. Mapa y datos útiles */
+iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 10px;
+}
+
+.datos-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.datos-grid article {
+  min-height: 220px;
+  padding: 24px;
+  border-top: 4px solid var(--acento);
+  background: var(--fondo);
+  box-shadow: 0 3px 10px rgba(31, 28, 27, 0.1);
+}
+
+.datos-grid article span {
+  color: var(--acento);
+  font-weight: 700;
+}
+
+/* 8. Pie de página */
+footer {
+  display: grid;
+  gap: 20px;
+  padding: 32px 20px;
+  background: var(--principal);
+  color: white;
+  text-align: center;
+}
+
+footer h2 { color: var(--acento); }
+footer a { color: white; }
+.creditos { grid-column: 1 / -1; margin: 0; }
+
+/* 9. Pantallas de 768 px o más */
+@media (min-width: 768px) {
+  .barra { padding: 16px 40px; }
+  .portada { justify-content: center; padding: 60px; }
+  .portada-contenido {
+    width: 520px;
+    margin: 0 auto;
+  }
+  .portada h1 { font-size: 4rem; }
+  .buscador { max-width: 420px; margin-left: auto; }
+  .tarjetas { grid-template-columns: repeat(2, 1fr); }
+  .datos-grid { grid-template-columns: repeat(3, 1fr); }
+  footer {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+  }
+  footer a { color: white; }
+}
